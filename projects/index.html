@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Projects — Maxence Lapatrie</title>
+    <meta name="description" content="Selected research projects in neural engineering, computational neuroscience, and bioelectronics.">
+    <link rel="stylesheet" href="/assets/style.css">
+    <script defer src="/assets/projects.js"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <div>
+          <a class="brand" href="/">Maxence Lapatrie</a>
+          <div class="brand-sub">Electrical engineering · Neural engineering</div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="/">About</a>
+          <a href="/projects/" aria-current="page">Projects</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="page-intro">
+          <div>
+            <div class="kicker">Research portfolio</div>
+            <h1>Project Observatory</h1>
+            <p>An overview of my research and engineering projects, their current direction, and results available to share.</p>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="metrics" aria-label="Project overview"></div>
+
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search projects…" aria-label="Search projects">
+
+          <select id="category" aria-label="Filter by research area">
+            <option value="">All research areas</option>
+          </select>
+
+          <select id="status" aria-label="Filter by project status">
+            <option value="">All statuses</option>
+          </select>
+
+          <select id="sort" aria-label="Sort projects">
+            <option value="updated" selected>Recently updated</option>
+            <option value="name">Name</option>
+          </select>
+
+          <button type="button" id="collapse">Collapse all</button>
+        </div>
+
+        <div class="projects-list" id="projects" aria-label="Research projects">
+          <p class="empty">Loading projects…</p>
+        </div>
+
+        <p id="message" class="note" role="status"></p>
+
+        <p class="note">Milestone bars describe the listed public milestones, not an estimate of scientific or publication completeness. This page is a curated snapshot; some details of ongoing work are intentionally omitted. Illustrations are labeled where they are conceptual rather than experimental results.</p>
+
+        <noscript>
+          <p class="note">Enable JavaScript to view the interactive project portfolio. Preprints are listed on the <a href="/">About page</a>.</p>
+        </noscript>
+      </main>
+
+      <footer class="foot">
+        <span>Maxence Lapatrie · Research portfolio</span>
+        <a href="/">Academic profile</a>
+      </footer>
+    </div>
+  </body>
+</html>
