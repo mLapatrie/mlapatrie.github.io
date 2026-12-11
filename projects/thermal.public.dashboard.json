@@ -7,7 +7,8 @@
   "updated": "2026-12-11",
   "next_step": "Confirm the Lean build of the new signed-variation lemmas, settle the paper's scope with my advisor (headline result, certificate of record, array scope, venue), then draft the full manuscript.",
   "latest_result": "Averaging is unsafe at the contact rim (burst windows under-predict the peak rise by 19-66%) but certified to 25 mK for all tissue at least 0.25 mm deep, which is 99.97% of the eligible volume, in every schedule tested. The result is mesh-converged and confirmed by full FEM with a 19.6 mK margin. For an 8x8 array at two V1 placements, a certified spatial screen reproduces the exact field-peak enclosure while pulse-resolving only 138 of 45,281 nodes (37x faster), and a six-group replay is certified to 25 mK at >= 0.5 mm (certificate 19.0 mK vs true error 1.8 mK).",
-  "figure": "paper/figures/fig7_depth_profile.png",
+  "figure": "/assets/thermal_depth_profile.png",
+  "caption": "Averaging error and verified certificate vs. depth below the contact centre, for left and right occipital poles.",
   "milestones": [
     { "title": "Real-cortex FEM pipeline: mesh of a V1 crown, contact on gray matter, electrostatics to Joule source, linear Pennes bioheat", "done": true },
     { "title": "Reduced-order model (rational Krylov) validated against full FEM", "done": true },

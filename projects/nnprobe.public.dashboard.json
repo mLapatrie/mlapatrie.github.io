@@ -7,7 +7,8 @@
   "updated": "2026-12-06",
   "next_step": "Choose between the two carrier retention options (snap-in retaining clips or an M1.4 screw clamp). Then measure a real CM16 connector to replace the catalog-based dimensions, and print a first bench fit test piece.",
   "latest_result": "December 2026: a retaining-clip version of the compact v0.4 mount replaces the clamp screw with left/right prongs that snap into recesses, and it now has a dimensioned drawing. Both sides were previewed on a 3D rat skull model. Virtual fit checks (run on the screw-clamp version, not yet repeated for the clip version) found no collision between carrier, probe and base over an 8 mm withdrawal. The gap between the mount and the skull surface is about 0.2–3.7 mm, with 0.95 mm clearance along the withdrawal path and 0.15 mm for a straight screwdriver shaft. These are CAD results only.",
-  "figure": "Picture/clips/Pasted image.png",
+  "figure": "/assets/skull_mount.png",
+  "caption": "Bilateral CM16 mounts previewed on a 3D rat skull model (top), with orthographic views of the base and removable carrier (bottom). CAD only.",
   "milestones": [
     { "title": "Single-connector holder ('NeuroNexus Tower') modelled with dimensioned drawing (Oct 2026)", "done": true },
     { "title": "CM16 connector reference model and first mount assembly (Nov 2026)", "done": true },

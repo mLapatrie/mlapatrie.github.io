@@ -19,16 +19,6 @@ const add = (parent, tag, cls, txt) => {
 // (a static site cannot list a directory, so the ids are listed here).
 const PROJECT_IDS = ["aefp", "mea", "mend", "nnprobe", "thermal", "tms"];
 
-// The figure paths inside the dashboard files point into each project's own
-// repository; these are the illustrations hosted on this site.
-const ILLUSTRATIONS = {
-  aefp: "/assets/meg.svg",
-  mea: "/assets/mea.svg",
-  nnprobe: "/assets/implant.svg",
-  thermal: "/assets/thermal.svg",
-  tms: "/assets/tms.svg"
-};
-
 const entries = new Map();
 let projects = [];
 const selected = new Set();
@@ -114,14 +104,19 @@ function card(data) {
   add(result, "div", "figure-title", "Latest shared result");
 
   if (data.figure) {
-    const img = add(result, "img", "concept");
-    img.src = data.figure;
-    img.alt = data.caption;
-    img.loading = "lazy";
-    img.width = 360;
-    img.height = 150;
+    const link = add(result, "a", "figure-link");
+    link.href = data.figure;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.title = "Open full-size image";
 
-    add(result, "p", "figure-caption", data.caption);
+    const img = add(link, "img", "concept");
+    img.src = data.figure;
+    img.alt = data.caption || data.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    if (data.caption) add(result, "p", "figure-caption", data.caption);
   }
   add(result, "p", "", data.result);
 
@@ -217,8 +212,8 @@ function normalize(id, raw) {
     result: raw.latest_result,
     milestones: raw.milestones || [],
     links,
-    figure: ILLUSTRATIONS[id],
-    caption: "Conceptual illustration."
+    figure: raw.figure || "",
+    caption: raw.caption || ""
   };
 }
 

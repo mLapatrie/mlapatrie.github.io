@@ -7,7 +7,8 @@
   "updated": "2026-11-29",
   "next_step": "Follow the preprint through peer review and revise as needed. Then either run the OMEGA replication of the Cam-CAN figure set or make the release reproducible end to end from a fresh clone.",
   "latest_result": "Preprint posted on bioRxiv (Feb 2026) and full code released on GitHub (2026-02-16). The paper compares model-based profiles with spectral and functional-connectivity profiles across segment lengths, anatomy alignment, latent dimensionality, frequency bands and window step size, and adds generative validation, latent-space stability (PCA ICC), feature sensitivity and demographic associations. Reconstruction statistics use Bayes factors. See the preprint for quantitative results.",
-  "figure": "paper_figures/fig1 - visual abstract.png",
+  "figure": "/assets/aefp_overview.png",
+  "caption": "Method overview: source modelling of MEG, self-supervised representation learning, participant profiling and demographic associations.",
   "milestones": [
     { "title": "MEG preprocessing to source space (Cam-CAN via Brainstorm, OMEGA via MNE; Schaefer 200 parcels)", "done": true },
     { "title": "Autoencoder and contrastive encoder architectures with training/fine-tuning pipeline", "done": true },

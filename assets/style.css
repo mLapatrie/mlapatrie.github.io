@@ -168,6 +168,7 @@ main {
 }
 
 .intro-main {
+  display: flow-root;
   background: var(--paper);
   border: 1px solid var(--line);
   padding: 24px;
@@ -207,6 +208,16 @@ main {
 .panel {
   border: 1px solid var(--line);
   background: #fff;
+}
+
+.headshot {
+  float: right;
+  width: 220px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin: 0 0 16px 24px;
+  border: 1px solid var(--line);
 }
 
 .panel-title {
@@ -535,7 +546,7 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 162px;
+  max-height: 240px;
   background: #fff;
   border: 1px solid #c8c8c8;
   object-fit: contain;
@@ -544,6 +555,11 @@ main {
 .result p {
   margin-top: 8px;
   font-size: .9375rem;
+}
+
+.figure-link {
+  display: block;
+  cursor: zoom-in;
 }
 
 .figure-caption {
@@ -603,6 +619,14 @@ main {
 }
 
 @media (max-width: 600px) {
+  .headshot {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    margin: 0 0 18px;
+  }
+
   .site-header {
     align-items: start;
     flex-direction: column;

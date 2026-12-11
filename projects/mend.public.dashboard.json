@@ -7,7 +7,8 @@
   "updated": "2026-12-07",
   "next_step": "Choose the design objective. For field-defined targeting, the open questions about an inverted magnetoelectric particle are now about materials rather than micromagnetics: a low-anisotropy magnetostrictive core (Galfenol-class) in a stress-decoupled piezoelectric shell, plus an estimate of its output per particle against a MEND. For MENDs themselves: targeting by delivery, with the bias field as a gate.",
   "latest_result": "Galfenol-core check: an ideal 20-25 nm sphere reaches 90% strain by 1.6-4 mT and stays single-domain, confirmed by finite-temperature micromagnetics. The binding constraint is extra anisotropy: a ~3 mT switching edge needs sphericity within 0.5% and under 6 MPa of deviatoric stress, so a realistic Galfenol/BaTiO3 particle lands near 15-60 mT, giving millimetre-to-centimetre focus.",
-  "figure": "results/galfenol_check.png",
+  "figure": "/assets/mend_galfenol.png",
+  "caption": "Galfenol-core check: strain switch-on vs. field, micromagnetic validation of the ideal sphere, and predicted stimulation profile along a 6 T/m gradient.",
   "milestones": [
     {
       "title": "Extract the published data and quantify the gradient–bandwidth tradeoff",

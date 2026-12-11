@@ -7,7 +7,8 @@
   "updated": "2026-12-11",
   "next_step": "Finish and post the 'Low-Cost Transcranial Magnetic Stimulation' preprint, then add the paper link and citation to the README.",
   "latest_result": "Mapped dB/dt of the homemade figure-of-eight coil over an 8x15 grid (x/y/z components) and fitted it to a wire-segment coil model. Estimated coil dI/dt: 1.76 A/us at 24 V (r^2 = 0.889) and 110.86 A/us at a 1460 V capacitor charge (r^2 = 0.957).",
-  "figure": "figures/db_dt to di_dt.png",
+  "figure": "/assets/tms_overview.png",
+  "caption": "Prototype stimulator and homemade figure-of-eight coil, mapped dB/dt grids (x/y/z), and SimNIBS E-field simulations.",
   "milestones": [
     { "title": "Charge, discharge, gate-driver and isolated-feedback circuits designed and simulated in LTspice", "done": true },
     { "title": "Prototype stimulator and homemade figure-of-eight coil built (BOM USD 657.34)", "done": true },
