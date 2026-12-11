@@ -15,6 +15,20 @@ const add = (parent, tag, cls, txt) => {
   return n;
 };
 
+// One file per project: /projects/<id>.public.dashboard.json
+// (a static site cannot list a directory, so the ids are listed here).
+const PROJECT_IDS = ["aefp", "mea", "mend", "nnprobe", "thermal", "tms"];
+
+// The figure paths inside the dashboard files point into each project's own
+// repository; these are the illustrations hosted on this site.
+const ILLUSTRATIONS = {
+  aefp: "/assets/meg.svg",
+  mea: "/assets/mea.svg",
+  nnprobe: "/assets/implant.svg",
+  thermal: "/assets/thermal.svg",
+  tms: "/assets/tms.svg"
+};
+
 const entries = new Map();
 let projects = [];
 const selected = new Set();
@@ -42,7 +56,7 @@ function card(data) {
   add(
     meta,
     "span",
-    "status" + (data.status === "In development" ? " in-development" : ""),
+    "status" + (data.status === "Active" ? " in-development" : ""),
     data.status
   );
 
@@ -99,14 +113,16 @@ function card(data) {
   const result = add(body, "section", "result");
   add(result, "div", "figure-title", "Latest shared result");
 
-  const img = add(result, "img", "concept");
-  img.src = data.figure;
-  img.alt = data.caption;
-  img.loading = "lazy";
-  img.width = 360;
-  img.height = 150;
+  if (data.figure) {
+    const img = add(result, "img", "concept");
+    img.src = data.figure;
+    img.alt = data.caption;
+    img.loading = "lazy";
+    img.width = 360;
+    img.height = 150;
 
-  add(result, "p", "figure-caption", data.caption);
+    add(result, "p", "figure-caption", data.caption);
+  }
   add(result, "p", "", data.result);
 
   const entry = { data, art, head, body, disclosure };
@@ -183,12 +199,40 @@ function render() {
   updateCollapseLabel();
 }
 
+function normalize(id, raw) {
+  const links = (raw.links || []).map(link =>
+    Array.isArray(link)
+      ? { label: link[0].charAt(0).toUpperCase() + link[0].slice(1), url: link[1] }
+      : link
+  );
+
+  return {
+    id,
+    title: raw.title,
+    category: raw.category,
+    status: raw.status,
+    updated: raw.updated,
+    summary: raw.summary,
+    next: raw.next_step,
+    result: raw.latest_result,
+    milestones: raw.milestones || [],
+    links,
+    figure: ILLUSTRATIONS[id],
+    caption: "Conceptual illustration."
+  };
+}
+
+async function loadProject(id) {
+  const response = await fetch("/projects/" + id + ".public.dashboard.json");
+  if (!response.ok) throw new Error("Could not load " + id + ".");
+  return normalize(id, await response.json());
+}
+
 async function init() {
   try {
-    const response = await fetch("/projects/projects.json");
-    if (!response.ok) throw new Error("Could not load project data.");
-
-    projects = await response.json();
+    const results = await Promise.allSettled(PROJECT_IDS.map(loadProject));
+    projects = results.filter(r => r.status === "fulfilled").map(r => r.value);
+    if (!projects.length) throw new Error("Could not load project data.");
     $("projects").replaceChildren();
 
     options("category", projects.map(p => p.category));
@@ -196,8 +240,8 @@ async function init() {
 
     for (const [label, value] of [
       ["Tracked projects", projects.length],
-      ["In development", projects.filter(p => p.status === "In development").length],
-      ["Preprints available", projects.filter(p => p.status === "Preprint available").length]
+      ["Active", projects.filter(p => p.status === "Active").length],
+      ["Paused", projects.filter(p => p.status === "Paused").length]
     ]) {
       const el = add($("metrics"), "div", "metric");
       add(el, "span", "", label);
