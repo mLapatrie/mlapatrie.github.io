@@ -1,0 +1,28 @@
+{
+  "title": "AEFP: Unsupervised Neurophysiological Profiles",
+  "category": "Research",
+  "status": "Paused",
+  "progress": 75,
+  "summary": "Self-supervised deep learning (KL-regularized autoencoder plus a contrastive encoder) that learns participant-specific neurophysiological profiles from source-space resting-state MEG (Cam-CAN, OMEGA). The aim is to show that representations learned without participant labels support individual differentiation (brain fingerprinting) and demographic associations.",
+  "updated": "2026-11-29",
+  "next_step": "Follow the preprint through peer review and revise as needed. Then either run the OMEGA replication of the Cam-CAN figure set or make the release reproducible end to end from a fresh clone.",
+  "latest_result": "Preprint posted on bioRxiv (Feb 2026) and full code released on GitHub (2026-02-16). The paper compares model-based profiles with spectral and functional-connectivity profiles across segment lengths, anatomy alignment, latent dimensionality, frequency bands and window step size, and adds generative validation, latent-space stability (PCA ICC), feature sensitivity and demographic associations. Reconstruction statistics use Bayes factors. See the preprint for quantitative results.",
+  "figure": "paper_figures/fig1 - visual abstract.png",
+  "milestones": [
+    { "title": "MEG preprocessing to source space (Cam-CAN via Brainstorm, OMEGA via MNE; Schaefer 200 parcels)", "done": true },
+    { "title": "Autoencoder and contrastive encoder architectures with training/fine-tuning pipeline", "done": true },
+    { "title": "Fingerprinting experiments on Cam-CAN: lengths, anatomy, dims, bands, windows", "done": true },
+    { "title": "Interpretability: reconstruction validation, latent stability, feature sensitivity, demographics, t-SNE", "done": true },
+    { "title": "Preprint posted on bioRxiv", "done": true },
+    { "title": "Public code release with README and citation", "done": true },
+    { "title": "Address peer-review feedback and revise the manuscript", "done": false },
+    { "title": "Reproducibility pass: fresh-clone install, consistent configs, documented data paths", "done": false },
+    { "title": "Release pretrained model weights", "done": false },
+    { "title": "Peer-reviewed journal publication", "done": false }
+  ],
+  "notes": "STATE: Code released Feb 2026; no code changes since, as the work is in the publication stage.\n\nMETHOD: Inputs are 200 parcels x 900 samples. Latent: embed_dim 16, z_channels 16. The autoencoder uses a KL-regularized loss with KL warmup (1e-8 to 1e-6); the contrastive encoder uses a margin loss (0.5) with same-session positives.\n\nCODE: Models in aefp/architecture, datasets in aefp/datasets (BIDS-like layout, see README), training in train/train.py and train/fine_tune.py with Hydra configs under conf/, experiments under experiments/scripts/{fingerprinting,interpretability}.\n\nDATA: Cam-CAN and OMEGA data and trained checkpoints are not included in the repository; reproducing the experiments requires access to those datasets.\n\nKNOWN LIMITATIONS: Some configs still have placeholders (W&B entity, preprocessing data path). Committed experiment figures cover Cam-CAN only; OMEGA results are less complete. Quantitative results live in the preprint, not in machine-readable files.\n\nPAPER: Lapatrie, da Silva Castanheira, Aydin, Baillet. https://www.biorxiv.org/content/10.64898/2026.02.10.705127v1",
+  "links": [
+    ["paper", "https://www.biorxiv.org/content/10.64898/2026.02.10.705127v1"],
+    ["code", "https://github.com/mLapatrie/aefp"]
+  ]
+}

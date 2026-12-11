@@ -1,0 +1,25 @@
+{
+  "title": "CM16 Skull Mount for Rat Probe Implants",
+  "category": "Hardware",
+  "status": "Active",
+  "progress": 30,
+  "summary": "An open CAD design (FreeCAD) for a compact, bilateral skull mount that holds NeuroNexus CM16 probe connectors on a rat. A base is cemented to the skull and a removable carrier holds the connector, so each probe can be unmated and withdrawn straight along its axis while the headstage on the other side stays in place. The design is at the concept and virtual-fit stage; nothing has been printed or tested yet. Independent project, not affiliated with NeuroNexus.",
+  "updated": "2026-12-06",
+  "next_step": "Choose between the two carrier retention options (snap-in retaining clips or an M1.4 screw clamp). Then measure a real CM16 connector to replace the catalog-based dimensions, and print a first bench fit test piece.",
+  "latest_result": "December 2026: a retaining-clip version of the compact v0.4 mount replaces the clamp screw with left/right prongs that snap into recesses, and it now has a dimensioned drawing. Both sides were previewed on a 3D rat skull model. Virtual fit checks (run on the screw-clamp version, not yet repeated for the clip version) found no collision between carrier, probe and base over an 8 mm withdrawal. The gap between the mount and the skull surface is about 0.2–3.7 mm, with 0.95 mm clearance along the withdrawal path and 0.15 mm for a straight screwdriver shaft. These are CAD results only.",
+  "figure": "Picture/clips/Pasted image.png",
+  "milestones": [
+    { "title": "Single-connector holder ('NeuroNexus Tower') modelled with dimensioned drawing (Oct 2026)", "done": true },
+    { "title": "CM16 connector reference model and first mount assembly (Nov 2026)", "done": true },
+    { "title": "Rat skull model with Bregma/Lambda landmarks set up for bilateral placement", "done": true },
+    { "title": "Parametric compact mount: cemented base, removable carrier, locator pins, cement keys", "done": true },
+    { "title": "Virtual fit checks: skull gap, withdrawal collision, screwdriver and ground/reference screw clearance", "done": true },
+    { "title": "Screw-clamp and retaining-clip carrier variants modelled and compared", "done": true },
+    { "title": "Pick a retention option and re-run fit checks for it", "done": false },
+    { "title": "Confirm implant targets: probe coordinates, insertion depth, ground/reference wiring", "done": false },
+    { "title": "Measure the real CM16 connector and headstage; update dimensions", "done": false },
+    { "title": "Print a prototype and bench-test fit, retention, cement anchorage and withdrawal", "done": false },
+    { "title": "Release a fabrication-ready design (materials, drawings, STL/STEP)", "done": false }
+  ],
+  "notes": "DESIGN: Two-part mount. The base is cemented to the skull, with scalloped cement keys and relief channels for grip. The carrier holds the CM16 connector and sits on two locator pins (one round, one slotted) so it lifts straight along the probe axis. It has flats for gripping it in a stereotaxic holder. The layout is asymmetric, with a single retention point at the back. The reference screw for the clamp variant is an M1.4 x 3 mm socket cap. Connector dimensions (6.6 x 1.73 x 8.6 mm) come from the NeuroNexus 2022 catalog. The fit allowance is 0.15 mm per side. All dimensions live in a FreeCAD spreadsheet, with a short justification for each value.\n\nCURRENT PLACEMENT (provisional): left probe about 3.35 mm lateral / 0.25 mm anterior to Bregma, right probe about 3.80 mm lateral / 0.10 mm anterior, roughly 7 mm apart.\n\nOPEN QUESTIONS: Clip or screw clamp, and how well the clip prongs actually retain the carrier. Final implant coordinates and depth. Real connector dimensions around the lower neck and seating face. Headstage and cable clearance (currently estimated). Shared or separate ground/reference screws. Materials, including MRI compatibility. Cement thickness and anchorage strength. Whether the skull model's scale matches real animals.\n\nPROGRESS: 30% is a rough estimate. The CAD and virtual fit work are fairly far along, but measurement, printing, bench testing and any in-vivo use have not started."
+}

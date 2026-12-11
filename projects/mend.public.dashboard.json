@@ -1,0 +1,46 @@
+{
+  "title": "MEND Simulation",
+  "category": "Research",
+  "status": "Active",
+  "progress": 52,
+  "summary": "Independent reconstruction of Kim et al. (Nature Nanotechnology, DOI 10.1038/s41565-024-01798-9) on magnetoelectric nanodiscs (MENDs): a coupled magnetic, elastic and piezoelectric simulation of their response. An early aim, narrower bias-field selectivity for spatial targeting, was this project's own extrapolation rather than a paper claim, and a December 2026 review found it unsupported. The design goal is being re-chosen.",
+  "updated": "2026-12-07",
+  "next_step": "Choose the design objective. For field-defined targeting, the open questions about an inverted magnetoelectric particle are now about materials rather than micromagnetics: a low-anisotropy magnetostrictive core (Galfenol-class) in a stress-decoupled piezoelectric shell, plus an estimate of its output per particle against a MEND. For MENDs themselves: targeting by delivery, with the bias field as a gate.",
+  "latest_result": "Galfenol-core check: an ideal 20-25 nm sphere reaches 90% strain by 1.6-4 mT and stays single-domain, confirmed by finite-temperature micromagnetics. The binding constraint is extra anisotropy: a ~3 mT switching edge needs sphericity within 0.5% and under 6 MPa of deviatoric stress, so a realistic Galfenol/BaTiO3 particle lands near 15-60 mT, giving millimetre-to-centimetre focus.",
+  "figure": "results/galfenol_check.png",
+  "milestones": [
+    {
+      "title": "Extract the published data and quantify the gradient–bandwidth tradeoff",
+      "done": true
+    },
+    {
+      "title": "Build and analytically verify the coupled magnetic–elastic–piezoelectric pipeline",
+      "done": true
+    },
+    {
+      "title": "Benchmark against published mechanical, magnetic and electrical data",
+      "done": true
+    },
+    {
+      "title": "Critical review: the reported bias-field peak is shared with control particles, not MEND-specific",
+      "done": true
+    },
+    {
+      "title": "Build and validate a VSM-constrained ensemble model of the intrinsic response",
+      "done": true
+    },
+    {
+      "title": "Re-choose the design objective",
+      "done": false
+    },
+    {
+      "title": "Run a robust design search for the chosen objective",
+      "done": false
+    },
+    {
+      "title": "Prepare a shortlist and evidence package for publication or collaboration",
+      "done": false
+    }
+  ],
+  "notes": "Findings so far: (1) The paper uses 220 mT as a fixed operating point and targets by injection placement; it does not claim bias-based spatial selectivity. (2) The Fig. 1h bias peak appears equally in MEND and control particles, and DC and AC fields come from one iron-core coil without per-offset AC calibration, so the peak and its width are likely apparatus-shaped. (3) The intrinsic response is broad and threshold-like (half-maximum width >300 mT), so a 1 mm selective layer would need >300 T/m: band-pass bias selectivity with these particles is unsupported. Bias gating remains plausible but cannot focus to a point, because |B| has no interior maximum. (4) No published bias band-pass mechanism for magnetoelectric nanoparticles was found; working approaches use delivery, acoustic focusing, or field-free-region saturation gating. (5) Gradient-based resolution ≈ edge width / gradient: the MEND edge is ~170–230 mT versus ~6–11 mT for SPIONs. (6) An inverted, easily saturated particle in a field-free-point scheme gives a focal half-width of about 10·B_edge/G: with a 1 mT edge, ±2 mm at 6 T/m and ±1 cm at 1 T/m, ~100× narrower than MENDs at the same gradient. The edge is bounded by the anisotropy field. (7) Fig. 1f (a mesh-normalized simulation scalar) and Fig. 1h were not reproduced and are deprioritized; Fig. S11 VSM data are used for shape only, since the absolute scale exceeds bulk magnetite."
+}

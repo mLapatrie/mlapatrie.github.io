@@ -1,0 +1,24 @@
+{
+  "title": "Certified Temporal Averaging in Real Cortex",
+  "category": "Research",
+  "status": "Active",
+  "progress": 75,
+  "summary": "Numerical validation, in a FEM model of a real human V1 gyral crown (FreeSurfer anatomy), of a Lean-checked certificate that bounds the peak-temperature error caused by time-averaging a deposited stimulation-power schedule. The aim is to show where averaging is provably safe, and where it is not, for single contacts and an 8x8 electrode array. McGill thermal certification project, advised by Prof. Dennis Giannacopoulos.",
+  "updated": "2026-12-11",
+  "next_step": "Confirm the Lean build of the new signed-variation lemmas, settle the paper's scope with my advisor (headline result, certificate of record, array scope, venue), then draft the full manuscript.",
+  "latest_result": "Averaging is unsafe at the contact rim (burst windows under-predict the peak rise by 19-66%) but certified to 25 mK for all tissue at least 0.25 mm deep, which is 99.97% of the eligible volume, in every schedule tested. The result is mesh-converged and confirmed by full FEM with a 19.6 mK margin. For an 8x8 array at two V1 placements, a certified spatial screen reproduces the exact field-peak enclosure while pulse-resolving only 138 of 45,281 nodes (37x faster), and a six-group replay is certified to 25 mK at >= 0.5 mm (certificate 19.0 mK vs true error 1.8 mK).",
+  "figure": "paper/figures/fig7_depth_profile.png",
+  "milestones": [
+    { "title": "Real-cortex FEM pipeline: mesh of a V1 crown, contact on gray matter, electrostatics to Joule source, linear Pennes bioheat", "done": true },
+    { "title": "Reduced-order model (rational Krylov) validated against full FEM", "done": true },
+    { "title": "Certificate validated in anatomy: zero violations in ~12,000 cases, bounds within 1.1-4.4x of the true error", "done": true },
+    { "title": "Convergence and robustness: mesh, time step, domain size, 11 tissue/boundary variants, second-hemisphere replication", "done": true },
+    { "title": "Fixed-tolerance depth result: 25 mK certified at >= 0.25 mm, with independent FEM check", "done": true },
+    { "title": "8x8 multi-contact array study at two placements, with a certified spatial screen for the field peak", "done": true },
+    { "title": "Manuscript-format brief (24 pages) and array closeout brief", "done": true },
+    { "title": "Lean: confirm the split and signed-variation lemmas; formalize the second-order bound", "done": false },
+    { "title": "Settle paper scope with advisor", "done": false },
+    { "title": "Full manuscript drafted and submitted", "done": false }
+  ],
+  "notes": "APPROACH: Three models are kept strictly separate: the full-order FEM (the numerical truth), a reduced-order model of the same FEM system that makes kernels and certificates closed form, and a homogeneous analytic kernel as a baseline. A certificate from the reduced model transfers to the FEM only with its measured error added. The electrode sits directly on gray matter, pressed 50 um into the crown apex.\n\nKEY FINDINGS: Field-wide averaging is never certifiable at 10-200 mK because real pulse ripple at the contact rim dominates, not looseness in the bound, so the benefit of averaging is local: it holds away from the rim. Speedups are reported against the reduced model (itself ~5e4x faster than FEM), never against FEM.\n\nOPEN QUESTIONS AND LIMITATIONS: Summing per-group certificates for independently timed array groups is 10-14x loose; a joint multi-input bound would need new mathematics. Offset windows remain up to 10-12x loose. Discretization and reduced-model errors are measured, not rigorously enclosed. Only one subject and gyral-crown sites are modelled so far, and the array schedules are synthetic. The newest Lean lemmas are written but not yet machine-checked."
+}

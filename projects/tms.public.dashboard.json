@@ -1,0 +1,23 @@
+{
+  "title": "Low-Cost TMS",
+  "category": "Hardware",
+  "status": "Paused",
+  "progress": 80,
+  "summary": "Open-source, low-cost (BOM USD 657.34) monophasic transcranial magnetic stimulation (TMS) stimulator with a homemade figure-of-eight coil and an Arduino controller. Its magnetic field is validated against a commercial MagVenture MagPro X100 / MRI-B91 reference. The design, data and analysis will be published as a paper and an open-hardware repository.",
+  "updated": "2026-12-11",
+  "next_step": "Finish and post the 'Low-Cost Transcranial Magnetic Stimulation' preprint, then add the paper link and citation to the README.",
+  "latest_result": "Mapped dB/dt of the homemade figure-of-eight coil over an 8x15 grid (x/y/z components) and fitted it to a wire-segment coil model. Estimated coil dI/dt: 1.76 A/us at 24 V (r^2 = 0.889) and 110.86 A/us at a 1460 V capacitor charge (r^2 = 0.957).",
+  "figure": "figures/db_dt to di_dt.png",
+  "milestones": [
+    { "title": "Charge, discharge, gate-driver and isolated-feedback circuits designed and simulated in LTspice", "done": true },
+    { "title": "Prototype stimulator and homemade figure-of-eight coil built (BOM USD 657.34)", "done": true },
+    { "title": "Arduino UNO R4 firmware and Python terminal control interface working", "done": true },
+    { "title": "Field-grid measurements collected: homemade coil at 24 V and ~1500 V, plus MagVenture reference coil", "done": true },
+    { "title": "Coil dI/dt derived from dB/dt maps by model fit; SimNIBS E-field simulations", "done": true },
+    { "title": "Repository documented for release (README, KiCad schematic PDF, safety checklists, licenses)", "done": true },
+    { "title": "Preprint posted and linked from the README", "done": false },
+    { "title": "Quantitative comparison of homemade system vs. MagVenture reference", "done": false },
+    { "title": "Paper accepted / published", "done": false }
+  ],
+  "notes": "DESIGN: Three isolated voltage domains (control / power / high voltage); SCR-switched monophasic discharge; hand-wired build documented by a 3-page KiCad schematic. Firmware calibration constants (MAX_ADC, FIRE_DELAY_US) match the tested hardware only.\n\nANALYSIS: dI/dt is estimated with one global least-squares scale factor between measured and modeled dB/dt, using a 10-turn, 1 cm pickup coil. The 1460 V fit uses fewer grid points (one noise-thresholded trial) than the 24 V fit (three trials, full grid). The dI/dt for the MagVenture reference has not been computed yet, so the homemade-vs-commercial comparison is still pending.\n\nREPOSITORY: controller_arduino/ (firmware + Python TUI), schematics/ (KiCad, PDF export), simulations/ (LTspice), data_processing/ (grid acquisition, dI/dt analysis notebook, SimNIBS coil script), 2d_models/ and 3d_models/ (FreeCAD + STL), BOM spreadsheet, Safety_Checklists.pdf. Licenses: MIT (code), CERN-OHL-P-2.0 (hardware), CC-BY-4.0 (data and docs), GPLv3 (SimNIBS-derived coil script).\n\nKNOWN GAPS: Paper link and citation in the README are placeholders until the preprint is out. Some README file references are out of date.\n\nSAFETY: This device uses a high-energy capacitor bank. Follow Safety_Checklists.pdf before any hardware work. Never connect the device to a person or animal."
+}

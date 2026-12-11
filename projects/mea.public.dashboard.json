@@ -1,0 +1,25 @@
+{
+  "title": "Brain-on-Chip Platform (Incubator, MEA & Microscope)",
+  "category": "Hardware",
+  "status": "Active",
+  "progress": 20,
+  "summary": "A low-cost bench platform for brain-on-chip work, with three parts: a Raspberry Pi Pico W incubator that holds 37 °C and 5 % CO₂, a custom flex-PCB microelectrode array (MEA) with a multiplexed recording and stimulation readout board, and a repurposed Digital Blue QX5 USB microscope for imaging.",
+  "updated": "2026-12-06",
+  "next_step": "Settle which MEA plate pairs with the readout board (rev1: 16 recording electrodes, 20-pin tail; newer variant: 25 recording + 8 stimulating electrodes, 40-pin tail; board currently has a 32-pin FPC connector), then finish the DAC/stimulation and second amplifier sheets, run ERC and start PCB layout.",
+  "latest_result": "The QX5 microscope now runs on Windows via a userspace port of the Linux gspca_mars driver over WinUSB (about 25 fps at 640x480, with focus assist), and the C incubator firmware's CO₂ dosing and safety logic now matches the Python controller (2026-11-29). The rev1 MEA flex plate (16 × 100 µm recording pads, reference and current-return electrodes, 20-pin FPC tail) has Gerbers exported, and an LTspice model of one amplifier channel (instrumentation-amp front end, high-pass, ~5 kHz Sallen-Key low-pass, gain stage into the ADC) runs a transient with a ±10 mV biphasic test pulse. Incubator stability has not yet been measured. The figure is a placeholder eyepiece photo, not a platform capture.",
+  "figure": "microscopy.jpeg",
+  "milestones": [
+    { "title": "Incubator sensors and actuators wired to the Pico W (SHT45, K33 CO₂, heaters, valve, fan)", "done": true },
+    { "title": "Incubator control loop (MicroPython and C/Wi-Fi) for 37 °C / 5 % CO₂ with logging and safety lockouts", "done": true },
+    { "title": "QX5 microscope viewers for Linux and Windows with focus assist", "done": true },
+    { "title": "MEA flex plate rev1 designed and Gerbers exported (16 recording channels)", "done": true },
+    { "title": "Amplifier channel simulated in LTspice; readout board schematic started (mux, stim mux, amplifiers, 2× ADS8168 ADC)", "done": true },
+    { "title": "Recorded closed-loop incubator run holding temperature and CO₂ in range", "done": false },
+    { "title": "MEA readout board schematic complete, laid out and ordered", "done": false },
+    { "title": "MEA plate fabricated, mounted in the well plate and tested for impedance and noise", "done": false },
+    { "title": "Firmware/software to acquire multichannel MEA data", "done": false },
+    { "title": "Microscope holder printed and fitted", "done": false },
+    { "title": "Long sterile culture run in the incubator with MEA recording and imaging", "done": false }
+  ],
+  "notes": "COMPONENTS: Incubator — MicroPython controller plus a C/Pico SDK port with a web page; regulation uses short 0.1–0.2 s CO₂ pulses with a 45 s mixing wait, a lockout if dosing fails to raise CO₂, a latched 38.0 °C cutoff and a watchdog. Targets: 36.5–37.5 °C, 4.5–5.5 % CO₂, 85–95 %RH (humidity measured, not controlled). Microscope — QX5 viewers for Linux and Windows, plus a FreeCAD holder in progress. MEA plate — single-layer flex PCB with 100 µm recording pads, 350 µm stimulating pads and large ground pads. Readout board — TMUX analog multiplexers driven by 74HC595 shift registers, INA333 + TLV9064 amplifier chain with selectable gain, two 16-bit 8-channel ADS8168 SAR ADCs, and an Arduino header for control; PCB has connectors placed but no routing yet. A FreeCAD culture well sits on the MEA. OPEN QUESTIONS: no incubator run logs yet, so in-range regulation is unconfirmed; plate and board connector pin counts don't yet agree; the SPICE model uses an INA821 while the schematic uses INA333; per-channel sample rate after multiplexing still needs checking for spike recording; electrode finish, biocompatibility and sterilization are not yet decided. PROGRESS of 20 % assumes the end goal is culturing and recording neural tissue on the MEA inside the incubator: incubator and microscope are built but unvalidated, the MEA plate is designed only, the readout board is a partial schematic, and there is no acquisition software or biology yet."
+}
