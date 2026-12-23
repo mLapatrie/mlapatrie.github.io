@@ -1,8 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
 :root {
-  --bg: #f0f0ed;
-  --paper: #fff;
-  --ink: #20262e;
+  --bg: #E8E9E3;
+  --paper: #f2f2f2;
+  --ink: #1C1D1E;
   --muted: #565f68;
+  --control: #D5D8D0;
+  --caption: #555851;
   --blue: #243e5a;
   --blue-bg: #dce6f2;
   --blue-line: #aab8c8;
@@ -11,6 +15,10 @@
   --green: #32633a;
   --yellow: #fff5d9;
   --yellow-line: #d7c69c;
+  --signal: #D92B18;
+  --font-display: "Nimbus Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
 }
 
 * {
@@ -21,7 +29,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.55 Tahoma, Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 a {
@@ -68,7 +76,7 @@ button.primary {
 }
 
 input, select {
-  background: #fff;
+  background: #f2f2f2;
   border: 1px solid #888;
   border-radius: 0;
   padding: 6px 9px;
@@ -79,7 +87,7 @@ input, select {
 select {
   appearance: none;
   padding-right: 30px;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23465a70' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background: #f2f2f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23465a70' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
 }
 
 h1, h2, h3, p {
@@ -89,19 +97,19 @@ h1, h2, h3, p {
 h1 {
   font-size: 2rem;
   line-height: 1.17;
-  color: var(--blue);
+  color: var(--ink);
   letter-spacing: -.035em;
 }
 
 h2 {
   font-size: 1.2rem;
   line-height: 1.3;
-  color: var(--blue);
+  color: var(--ink);
 }
 
 h3 {
   font-size: 1rem;
-  color: var(--blue);
+  color: var(--ink);
   line-height: 1.4;
 }
 
@@ -122,7 +130,7 @@ h3 {
 
 .brand {
   font-weight: bold;
-  color: var(--blue);
+  color: var(--ink);
   text-decoration: none;
   font-size: 1.15rem;
 }
@@ -135,11 +143,11 @@ h3 {
 nav {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 0px;
 }
 
 nav a {
-  color: var(--blue);
+  color: var(--bg);
   text-decoration: none;
   padding: 7px 15px;
   border: 1px solid transparent;
@@ -147,9 +155,16 @@ nav a {
 }
 
 nav a[aria-current=page] {
-  background: var(--blue-bg);
-  border-color: var(--blue-line);
-  font-weight: bold;
+  color: var(--bg);
+  background: var(--signal);
+  border-color: var(--ink);
+}
+
+nav a[aria-current=other] {
+  color: var(--ink);
+  background: var(--control);
+  border-color: var(--ink);
+  border: none;
 }
 
 nav a:hover {
@@ -207,7 +222,7 @@ main {
 
 .panel {
   border: 1px solid var(--line);
-  background: #fff;
+  background: #f2f2f2;
 }
 
 .headshot {
@@ -221,8 +236,7 @@ main {
 }
 
 .panel-title {
-  background: var(--blue-bg);
-  border-bottom: 1px solid var(--blue-line);
+  background: var(--control);
   padding: 10px 14px;
 }
 
